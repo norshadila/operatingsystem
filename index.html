@@ -42,48 +42,53 @@
 <body class="min-h-screen flex flex-col">
 
     <!-- =================================================================== -->
-    <!-- HEADER UTAMA & BAR NAVIGASI (7 TAB UTAMA - AKSES TERBUKA)           -->
+    <!-- HEADER UTAMA & BAR NAVIGASI (2 BARIS TERPISAH - AKSES TERBUKA)      -->
     <!-- =================================================================== -->
     <header class="bg-slate-900 text-white shadow-md sticky top-0 z-40 border-b border-slate-800">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
-            <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
-                <div>
-                    <div class="flex flex-wrap items-center gap-2">
-                        <span class="px-2.5 py-0.5 text-xs font-extrabold uppercase bg-indigo-600 text-white rounded-md">SFC21633</span>
-                        <span class="px-2.5 py-0.5 text-[11px] font-bold rounded-md bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">STM2A • Sesi II 2026/2027</span>
-                        <span class="text-xs text-slate-300">Kolej Komuniti Sungai Siput</span>
-                    </div>
-                    <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight text-white mt-1">OPERATING SYSTEM</h1>
-                    <p class="text-xs text-slate-300">Sijil Teknologi Maklumat • Kredit: <strong>3</strong> • Penilaian: <strong>70% CA / 30% FE</strong></p>
+        <!-- BARIS 1: HERO HEADER -->
+        <div class="max-w-7xl mx-auto px-6 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+            <!-- Sebelah Kiri: Lencana, Tajuk Besar & Sub-tajuk -->
+            <div class="min-w-0">
+                <div class="flex flex-wrap items-center gap-2 mb-1">
+                    <span class="px-2.5 py-0.5 text-xs font-extrabold uppercase tracking-wide bg-indigo-600 text-white rounded-md">SFC21633</span>
+                    <span class="px-2.5 py-0.5 text-[11px] font-bold rounded-md bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">STM2A • Sesi II 2026/2027</span>
                 </div>
+                <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight text-white">OPERATING SYSTEM</h1>
+                <p class="text-xs text-slate-300 mt-0.5">Kolej Komuniti Sungai Siput • Sijil Teknologi Maklumat • Kredit: <strong>3</strong> • <strong>70% CA / 30% FE</strong></p>
+            </div>
 
-                <!-- Badge Akses Terbuka & Skor Interaktif Bab 4 -->
-                <div class="flex items-center gap-2.5">
-                    <div class="bg-slate-800 border border-slate-700 rounded-xl px-4 py-2 text-right">
-                        <span class="text-[10px] uppercase tracking-wider text-emerald-400 font-bold block">Akses Terbuka (Open Access)</span>
-                        <span id="global-score-badge" class="text-xs sm:text-sm font-extrabold text-white">Skor Bab 4: 0 / 14</span>
-                    </div>
-            <!-- 7 Tab Navigasi Utama -->
-            <nav class="flex overflow-x-auto gap-1.5 mt-4 pt-3 border-t border-slate-800 no-scrollbar" aria-label="Menu Utama">
-                <button type="button" onclick="switchTab('outline')" id="nav-outline" class="nav-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold whitespace-nowrap bg-indigo-600 text-white transition">
+            <!-- Sebelah Kanan: Kad Status Akses Terbuka & Skor Bab 4 (shrink-0) -->
+            <div class="shrink-0 bg-slate-800/90 border border-slate-700 rounded-xl px-4 py-2.5 flex items-center gap-3 self-start sm:self-center">
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 shrink-0 shadow-[0_0_8px_rgba(52,211,153,0.7)]" aria-hidden="true"></span>
+                <div class="text-left leading-tight">
+                    <span class="text-[10px] uppercase tracking-wider text-emerald-400 font-bold block">Akses Terbuka</span>
+                    <span id="global-score-badge" class="text-xs sm:text-sm font-extrabold text-white whitespace-nowrap">Skor Bab 4: 0 / 14</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- BARIS 2: BAR NAVIGASI TAB BERASINGAN -->
+        <div class="border-t border-slate-800 bg-slate-900/95">
+            <nav class="max-w-7xl mx-auto px-6 flex items-center gap-2 overflow-x-auto py-3 no-scrollbar" aria-label="Menu Utama">
+                <button type="button" onclick="switchTab('outline')" id="nav-outline" class="nav-btn whitespace-nowrap shrink-0 px-3.5 py-2 rounded-lg text-sm font-bold bg-indigo-600 text-white transition">
                     1. Course Outline
                 </button>
-                <button type="button" onclick="switchTab('rms')" id="nav-rms" class="nav-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap text-slate-300 hover:bg-slate-800 hover:text-white transition">
+                <button type="button" onclick="switchTab('rms')" id="nav-rms" class="nav-btn whitespace-nowrap shrink-0 px-3.5 py-2 rounded-lg text-sm font-medium text-slate-300 hover:bg-slate-800 hover:text-white transition">
                     2. Jadual (M1–M14)
                 </button>
-                <button type="button" onclick="switchTab('notes')" id="nav-notes" class="nav-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap text-slate-300 hover:bg-slate-800 hover:text-white transition">
+                <button type="button" onclick="switchTab('notes')" id="nav-notes" class="nav-btn whitespace-nowrap shrink-0 px-3.5 py-2 rounded-lg text-sm font-medium text-slate-300 hover:bg-slate-800 hover:text-white transition">
                     3. Nota Kuliah
                 </button>
-                <button type="button" onclick="switchTab('formative')" id="nav-formative" class="nav-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap text-slate-300 hover:bg-slate-800 hover:text-white transition">
+                <button type="button" onclick="switchTab('formative')" id="nav-formative" class="nav-btn whitespace-nowrap shrink-0 px-3.5 py-2 rounded-lg text-sm font-medium text-slate-300 hover:bg-slate-800 hover:text-white transition">
                     4. Aktiviti Formatif
                 </button>
-                <button type="button" onclick="switchTab('labs')" id="nav-labs" class="nav-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap text-slate-300 hover:bg-slate-800 hover:text-white transition">
+                <button type="button" onclick="switchTab('labs')" id="nav-labs" class="nav-btn whitespace-nowrap shrink-0 px-3.5 py-2 rounded-lg text-sm font-medium text-slate-300 hover:bg-slate-800 hover:text-white transition">
                     5. Modul Makmal (CQI)
                 </button>
-                <button type="button" onclick="switchTab('summative')" id="nav-summative" class="nav-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap text-slate-300 hover:bg-slate-800 hover:text-white transition">
+                <button type="button" onclick="switchTab('summative')" id="nav-summative" class="nav-btn whitespace-nowrap shrink-0 px-3.5 py-2 rounded-lg text-sm font-medium text-slate-300 hover:bg-slate-800 hover:text-white transition">
                     6. Penilaian Sumatif
                 </button>
-                <button type="button" onclick="switchTab('feedback')" id="nav-feedback" class="nav-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap text-slate-300 hover:bg-slate-800 hover:text-white transition">
+                <button type="button" onclick="switchTab('feedback')" id="nav-feedback" class="nav-btn whitespace-nowrap shrink-0 px-3.5 py-2 rounded-lg text-sm font-medium text-slate-300 hover:bg-slate-800 hover:text-white transition">
                     7. Maklum Balas
                 </button>
             </nav>
@@ -784,11 +789,11 @@
             if (target) target.classList.remove('hidden');
 
             document.querySelectorAll('.nav-btn').forEach(b => {
-                b.className = "nav-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap text-slate-300 hover:bg-slate-800 hover:text-white transition";
+                b.className = "nav-btn whitespace-nowrap shrink-0 px-3.5 py-2 rounded-lg text-sm font-medium text-slate-300 hover:bg-slate-800 hover:text-white transition";
             });
             const active = document.getElementById('nav-' + id);
             if (active) {
-                active.className = "nav-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold whitespace-nowrap bg-indigo-600 text-white transition";
+                active.className = "nav-btn whitespace-nowrap shrink-0 px-3.5 py-2 rounded-lg text-sm font-bold bg-indigo-600 text-white transition";
             }
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
